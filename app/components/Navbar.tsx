@@ -33,7 +33,7 @@ export default function Navbar() {
 
         {/* Desktop center links */}
         <div className="nav-links" style={{ display: "flex", alignItems: "center", gap: 28 }}>
-          {["Privacy", "How it works", "GitHub", "Compress"].map(l => (
+          {["Privacy", "How it works", "Compress"].map(l => (
             <a key={l} href="#" style={{
               fontSize: 14, color: "rgba(255,255,255,0.85)", textDecoration: "none",
               transition: "color 0.15s ease",

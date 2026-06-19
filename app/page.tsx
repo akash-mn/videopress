@@ -555,6 +555,25 @@ export default function Home() {
               akashmnmdy@gmail.com
             </a>
             <a
+              href="https://github.com/akash-mn/videopress" // ← replace with your actual URL
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{
+                fontSize: 11,
+                color: "rgba(255,255,255,0.5)",
+                textDecoration: "none",
+                transition: "color 0.2s",
+              }}
+              onMouseEnter={(e) =>
+                (e.currentTarget.style.color = "rgba(255,255,255,0.7)")
+              }
+              onMouseLeave={(e) =>
+                (e.currentTarget.style.color = "rgba(255,255,255,0.5)")
+              }
+            >
+              GitHub
+            </a>
+             <a
               href="https://akashmn.vercel.app/" // ← replace with your actual URL
               target="_blank"
               rel="noopener noreferrer"
