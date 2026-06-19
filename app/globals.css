@@ -1,0 +1,187 @@
+@import url('https://db.onlinewebfonts.com/c/a64ff11d2c24584c767f6257e880dc65?family=Helvetica+Regular');
+@import "tailwindcss";
+
+
+:root {
+  --font-heading: 'Helvetica Regular', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --font-body:    'Helvetica Regular', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+
+  /* Quietpress palette — sky blue / white / glass */
+  --bg:            transparent;
+  --surface:       rgba(255,255,255,0.12);
+  --surface2:      rgba(255,255,255,0.08);
+  --border:        rgba(255,255,255,0.18);
+  --border-strong: rgba(255,255,255,0.35);
+  --text:          #ffffff;
+  --text-muted:    rgba(255,255,255,0.65);
+  --text-dim:      rgba(255,255,255,0.45);
+  --accent:        #1d4ed8;   /* blue-700 */
+  --accent-green:  #2ecc71;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+  background: #0a0f1e;
+}
+
+/* ── Liquid Glass ── */
+.liquid-glass {
+  background: rgba(255,255,255,0.08);
+  background-blend-mode: luminosity;
+  backdrop-filter: blur(16px) saturate(1.4);
+  -webkit-backdrop-filter: blur(16px) saturate(1.4);
+  border: 1px solid rgba(255,255,255,0.18);
+  box-shadow:
+    inset 0 1px 1px rgba(255,255,255,0.25),
+    inset 0 -1px 1px rgba(0,0,0,0.08),
+    0 4px 24px rgba(0,0,0,0.12);
+  position: relative;
+  overflow: hidden;
+}
+/* .liquid-glass::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    160deg,
+    rgba(255,255,255,0.55) 0%,
+    rgba(255,255,255,0.12) 30%,
+    rgba(255,255,255,0)    50%,
+    rgba(255,255,255,0.08) 70%,
+    rgba(255,255,255,0.40) 100%
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+} */
+
+.liquid-glass::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    160deg,
+    rgba(255,255,255,0.55) 0%,
+    rgba(255,255,255,0.12) 30%,
+    rgba(255,255,255,0)    50%,
+    rgba(255,255,255,0.08) 70%,
+    rgba(255,255,255,0.40) 100%
+  );
+
+  /* Standard mask properties (unprefixed) */
+  mask: 
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+
+  /* WebKit prefixes for Safari/older Chrome */
+  -webkit-mask: 
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+
+  pointer-events: none;
+}
+
+/* ── Animations ── */
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.35; }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.animate-fade-up { animation: fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) backwards; }
+.animate-fade-in { animation: fadeIn 0.4s ease forwards; }
+
+.delay-1 { animation-delay: 0.1s; }
+.delay-2 { animation-delay: 0.25s; }
+.delay-3 { animation-delay: 0.4s; }
+.delay-4 { animation-delay: 0.55s; }
+.delay-5 { animation-delay: 0.75s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-up { animation: none; }
+}
+
+/* ── Glass Pill ── */
+.glass-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255,255,255,0.12);
+  color: #fff;
+  border: 1px solid rgba(255,255,255,0.22);
+  border-radius: 999px;
+  font-size: 12px;
+  padding: 0.3em 0.9em;
+  margin: 0.2em;
+  white-space: nowrap;
+  cursor: default;
+  font-family: var(--font-body);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: background 0.18s ease, border-color 0.18s ease;
+}
+.glass-pill:hover { background: rgba(255,255,255,0.2); }
+
+/* White solid pill (primary actions) */
+.white-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+  color: #111;
+  border: none;
+  border-radius: 12px;
+  font-size: 14px;
+  padding: 0.6em 1.4em;
+  cursor: pointer;
+  font-family: var(--font-body);
+  font-weight: 500;
+  transition: transform 0.15s ease, opacity 0.15s ease;
+  letter-spacing: -0.01em;
+}
+.white-pill:hover  { transform: scale(1.04); }
+.white-pill:active { transform: scale(0.96); }
+
+/* Glass outline pill (secondary) */
+.glass-action-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255,255,255,0.1);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: #fff;
+  border: 1px solid rgba(255,255,255,0.25);
+  border-radius: 12px;
+  font-size: 14px;
+  padding: 0.6em 1.4em;
+  cursor: pointer;
+  font-family: var(--font-body);
+  transition: transform 0.15s ease, background 0.18s ease;
+}
+.glass-action-pill:hover  { background: rgba(255,255,255,0.18); transform: scale(1.04); }
+.glass-action-pill:active { transform: scale(0.96); }
+
+::-webkit-scrollbar { width: 0; }
